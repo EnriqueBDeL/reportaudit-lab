@@ -1,7 +1,1 @@
-NAME  INSTALLED  FIXED IN  TYPE    VULNERABILITY        SEVERITY  EPSS         RISK   
-pip   24.0       25.3      python  GHSA-4xh5-x5gv-qwph  Medium    0.7% (49th)  0.4    
-pip   24.0       26.1.2    python  GHSA-wf93-45jw-7689  Medium    0.5% (32nd)  0.3    
-pip   24.0       26.2.0    python  GHSA-qwm4-qh6w-59xr  Medium    0.4% (28th)  0.2    
-pip   24.0       26.0      python  GHSA-6vgw-5pg2-w6jp  Low       0.6% (40th)  0.1    
-pip   24.0       26.1      python  GHSA-jp4c-xjxw-mgf9  Medium    0.2% (4th)   < 0.1  
-pip   24.0       26.1      python  GHSA-58qw-9mgm-455v  Medium    0.2% (4th)   < 0.1
+No vulnerabilities found

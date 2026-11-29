@@ -1,36 +1,27 @@
 # Expediente de evidencias — ReportAudit 1.0.0
 - Repositorio: https://github.com/EnriqueBDeL/reportaudit-lab
 - Versión: v1.0.0
-- Fecha: AAAA-MM-DD
-- Responsable: TU NOMBRE Y APELLIDOS
+- Fecha: 2026-11-29
+- Responsable: EnriqueBDeL
 > Índice de evidencias frente a la Cyber Resilience Act (Reglamento (UE) 2024/2847).
 > No es una declaración de conformidad: dice qué está demostrado y cómo comprobarlo.
+
 | # | Requisito | Referencia | Evidencia en ReportAudit | Enlace | Cómo lo verifica un tercero |
 |---|---|---|---|---|---|
-| 1 | Sin vulnerabilidades explotables conocidas al publicar | Anexo I, Parte I, 2.a | Checks SAST y SCA
-en verde en el commit de v1.0.0; Grype y Trivy «después»; VEX | | |
-| 2 | Configuración segura por defecto | Anexo I, Parte I, 2.b | PR de auditoría (yaml.safe_load,
-secretos fuera del código); hotspots revisados | | |
-| 3 | Protección frente a accesos no autorizados | Anexo I, Parte I, 2.d | Credenciales en variables de
-entorno; regla propia de Gitleaks; push protection | | |
-| 4 | Identificar y documentar los componentes (SBOM) | Anexo I, Parte II, 1 | SBOM CycloneDX atestado en
-la Release v1.0.0 | | |
-| 5 | Corregir las vulnerabilidades sin demora | Anexo I, Parte II, 2 | Dependabot activo; PR de
-dependencias fusionado; puerta SCA obligatoria | | |
-| 6 | Pruebas y revisiones periódicas | Anexo I, Parte II, 3 | Pipeline en cada PR; Scorecard semanal | |
-|
-| 7 | Información sobre vulnerabilidades corregidas | Anexo I, Parte II, 4 | Borrador de aviso del
-simulacro (en un caso real, se publicaría con la versión corregida) | | |
-| 8 | Política de divulgación coordinada | Anexo I, Parte II, 5 | SECURITY.md y canal privado activado |
-| |
-| 9 | Dirección de contacto para vulnerabilidades | Anexo I, Parte II, 6 | SECURITY.md → Report a
-vulnerability | | |
-| 10 | Distribución segura de las actualizaciones | Anexo I, Parte II, 7 | Release firmada: SHA256SUMS y
-procedencia Sigstore | | |
-| 11 | Período de soporte declarado | Art. 13.8 | SECURITY.md → Supported versions | | |
-| 12 | Trazabilidad: cada cambio nace de un Issue y entra por un PR revisado | Buena práctica (no es un
-requisito literal) | Milestone «Lab 1 - Secure supply chain» con sus Issues cerrados; PRs aprobados;
-protección de main | | |
+| 1 | Sin vulnerabilidades explotables conocidas al publicar | Anexo I, Parte I, 2.a | Grype: 13 antes y 0 después; Trivy y pip-audit posteriores: 0. La publicación aún no está demostrada. | [Grype antes](../evidencias/grype-antes.txt), [Grype después](../evidencias/grype-despues.txt), [Trivy después](../evidencias/trivy-despues.txt), [pip-audit después](../evidencias/pip-audit-despues.txt), [VEX](../evidencias/reportaudit.openvex.json) | Repetir `./tools/grype sbom:docs/evidencias/sbom-despues.cyclonedx.json`, `./tools/trivy fs --scanners vuln,secret --skip-dirs venv --skip-dirs .venv --skip-dirs tools .` y `pip-audit -r requirements.txt --no-deps`. |
+| 2 | Configuración segura por defecto | Anexo I, Parte I, 2.b | PR #21 corrigió SQL injection, YAML inseguro, comando shell y hash débil. Su descripción aún debe enlazar el VEX y nombrar las credenciales que se deben rotar; hotspots de SonarCloud sin confirmar. | [PR #21](https://github.com/EnriqueBDeL/reportaudit-lab/pull/21), [run #41](https://github.com/EnriqueBDeL/reportaudit-lab/actions/runs/46300189677) | Revisar el diff del PR; completar su descripción y abrir SonarCloud para comprobar cada Security Hotspot. |
+| 3 | Protección frente a accesos no autorizados | Anexo I, Parte I, 2.d | Credenciales movidas a variables de entorno; regla propia de Gitleaks. Push protection debe verificarse en Settings. | [Regla Gitleaks](../../.gitleaks.toml), [hallazgos históricos redactados](../evidencias/gitleaks-historial.json) | Ejecutar `gitleaks git .`; confirmar rotación/revocación de credenciales reales y revisar Settings → Security. |
+| 4 | Identificar y documentar los componentes (SBOM) | Anexo I, Parte II, 1 | SBOM CycloneDX antes y después; la Release v1.0.0 no existe todavía. | [SBOM antes](../evidencias/sbom.cyclonedx.json), [SBOM después](../evidencias/sbom-despues.cyclonedx.json), [workflow](../../.github/workflows/publicar-version.yml) | `./tools/syft scan dir:. --base-path . --source-name reportaudit --source-version 1.0.0 --exclude './venv/**' --exclude './.venv/**' --exclude './tools/**' -o cyclonedx-json=/tmp/reportaudit-sbom.cdx.json`; inspeccionar la Release cuando se publique. |
+| 5 | Corregir las vulnerabilidades sin demora | Anexo I, Parte II, 2 | Dependabot PR #20 fusionado; el job SCA de `main` y el informe local de pip-audit están en verde/sin vulnerabilidades. | [PR #20](https://github.com/EnriqueBDeL/reportaudit-lab/pull/20), [pip-audit](../evidencias/pip-audit-despues.txt), [run #41](https://github.com/EnriqueBDeL/reportaudit-lab/actions/runs/46300189677) | `pip-audit -r requirements.txt --no-deps`; consultar Security → Dependabot para contar alertas abiertas. |
+| 6 | Pruebas y revisiones periódicas | Anexo I, Parte II, 3 | Pipeline de `main` y Scorecard semanal; el último run de Scorecard terminó correctamente con 7.4/10 y Pinned-Dependencies=6. Las acciones restantes se fijaron localmente; falta repetir el análisis tras fusionar. | [Scorecard run #7](https://github.com/EnriqueBDeL/reportaudit-lab/actions/runs/46300189636), [resultado Scorecard](https://api.securityscorecards.dev/projects/github.com/EnriqueBDeL/reportaudit-lab) | Abrir el run y el resultado del API; repetir Scorecard desde Actions después de fusionar el pinning. |
+| 7 | Información sobre vulnerabilidades corregidas | Anexo I, Parte II, 4 | El borrador GHSA del simulacro no se ha podido verificar desde los archivos locales. | [Security advisories](https://github.com/EnriqueBDeL/reportaudit-lab/security/advisories) | Confirmar en GitHub que existe como Draft, incluye CVSS/CWE/versiones/créditos y no está publicado. |
+| 8 | Política de divulgación coordinada | Anexo I, Parte II, 5 | `SECURITY.md` versionado; activación de Private vulnerability reporting pendiente de verificación. | [SECURITY.md](../../SECURITY.md), [Security policy](https://github.com/EnriqueBDeL/reportaudit-lab/security/policy) | Abrir la política y comprobar Private vulnerability reporting en Settings → Security. |
+| 9 | Dirección de contacto para vulnerabilidades | Anexo I, Parte II, 6 | `SECURITY.md` indica el canal privado de reporte. | [SECURITY.md](../../SECURITY.md), [Report a vulnerability](https://github.com/EnriqueBDeL/reportaudit-lab/security/advisories/new) | Verificar que la opción privada está habilitada y que el formulario se abre sin publicar un Issue. |
+| 10 | Distribución segura de las actualizaciones | Anexo I, Parte II, 7 | El tag remoto `v1.0.0` existe, pero no hay Release ni assets/atestaciones. Pendiente de ejecutar publicación. | [Tag v1.0.0](https://github.com/EnriqueBDeL/reportaudit-lab/tree/v1.0.0), [workflow de publicación](../../.github/workflows/publicar-version.yml) | Tras fusionar `workflow_dispatch`, ejecutar `gh workflow run publicar-version.yml --ref v1.0.0`; descargar y verificar cada asset y atestación. |
+| 11 | Período de soporte declarado | Art. 13.8 | `SECURITY.md` incluye versiones soportadas. | [SECURITY.md](../../SECURITY.md) | Revisar la sección Supported versions y que coincida con v1.0.0. |
+| 12 | Trazabilidad: cada cambio nace de un Issue y entra por un PR revisado | Buena práctica (no es un requisito literal) | Los 12 PRs requeridos están fusionados y cada uno muestra al menos una aprobación; no queda demostrado aquí que `main` esté protegida ni que los revisores sean el compañero en todos los casos. | [PRs del repositorio](https://github.com/EnriqueBDeL/reportaudit-lab/pulls?q=is%3Apr), [protección de main](https://github.com/EnriqueBDeL/reportaudit-lab/settings/branches) | Revisar aprobaciones, colaborador, Issues/milestone y reglas de protección de `main` en GitHub. |
+
 ## Lo que este expediente todavía no incluye
 La evaluación de riesgos documentada, la documentación técnica completa del Anexo VII, la declaración UE
-de conformidad y el marcado CE. Los estudiaste en la Práctica 2.
+de conformidad y el marcado CE quedan fuera del alcance de este expediente de laboratorio; este documento
+no afirma conformidad con la CRA.

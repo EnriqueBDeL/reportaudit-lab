@@ -1,0 +1,16 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:5a2e3b40-90f1-4f98-a1ce-88f9fc243cb7",
+  "author": "ReportAudit Lab maintainers",
+  "timestamp": "2026-11-24T20:05:54+01:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": { "name": "GHSA-2g68-c3qc-8985" },
+      "products": [ { "@id": "pkg:pypi/werkzeug@3.0.1" } ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No afectada en la configuración auditada: app/servicio.py ejecuta app.run(..., debug=False), por lo que Flask no activa el debugger vulnerable de Werkzeug. La ruta de ejecución configurada no expone ese componente."
+    }
+  ]
+}
