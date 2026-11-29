@@ -5,12 +5,14 @@ on:
   schedule:
     - cron: "30 6 * * 1"
   workflow_dispatch:
-permissions: read-all
+permissions:
+  contents: read
 jobs:
   analysis:
     name: Scorecard
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       security-events: write
       id-token: write
     steps:
