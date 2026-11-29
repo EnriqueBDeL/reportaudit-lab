@@ -68,7 +68,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Auditar las dependencias con pip-audit
-        uses: pypa/gh-action-pip-audit@v1.1.0
+        uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266 # v1.1.0
         with:
           inputs: requirements.txt
           no-deps: true
@@ -85,7 +85,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Buscar secretos en los commits
-        uses: gitleaks/gitleaks-action@v3
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_VERSION: "8.30.1"
