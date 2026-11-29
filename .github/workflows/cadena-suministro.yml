@@ -72,7 +72,6 @@ jobs:
         with:
           inputs: requirements.txt
           no-deps: true
-          disable-pip: true
   secretos-gitleaks:
     name: Secretos - Gitleaks
     runs-on: ubuntu-latest
