@@ -1,0 +1,3 @@
+# Credentials exposed in the import commit and rotated in Part M.
+594af65003247918a7eaf59261db035dbebe8d5c:app/reporte_auditoria.py:reportaudit-hardcoded-credential:21
+594af65003247918a7eaf59261db035dbebe8d5c:app/reporte_auditoria.py:reportaudit-hardcoded-credential:22
